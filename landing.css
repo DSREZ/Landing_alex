@@ -29,6 +29,13 @@ html:has(.welcome[open]) {overflow:hidden}
 .welcome p span {display:block; margin-top:.75em}
 .welcome button {margin:auto; background:var(--ink); color:var(--cream); padding-inline:2.25em}
 .welcome button:focus-visible {outline-color:var(--ink)}
+.concept .pill {width:fit-content; margin:auto; background:var(--ink); color:var(--cream)}
+.concept .pill:hover {background:var(--violet)}
+.concept .pill:focus-visible {outline-color:var(--ink)}
+.concept form {margin-top:.5rem}
+.concept form button {color:var(--ink); background:transparent; padding-inline:1.2em; font-weight:600}
+.concept form button:hover {background:transparent; text-decoration:underline}
+.leisure:focus {outline:none}
 
 /* Обложка. Поля узора обрезаны по границе секции, как в исходном фрейме. */
 .cover {position:relative; isolation:isolate; text-align:center; padding-bottom:min(6.175cqw,89px)}
@@ -165,6 +172,10 @@ html:has(.menu-toggle[aria-expanded="true"]) {overflow:hidden}
   .actions {width:100%; margin-top:1rem; gap:.625rem}
   .actions .pill {font-size:1rem; padding-inline:.875em}
   .cover {padding-bottom:2rem}
+}
+@container landing (width < 29rem) {
+  .actions {flex-direction:column; align-items:center}
+  .actions .pill {width:min(100%,17rem); min-height:46px}
 }
 @container landing (width < 23rem) {
   .ideas {margin-top:1.35rem}

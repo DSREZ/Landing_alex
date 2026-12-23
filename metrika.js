@@ -33,6 +33,12 @@
 
   // К моменту всплытия клика landing.js уже перевернул карточку.
   document.addEventListener('click', event => {
+    const download = event.target.closest('button[data-download]');
+    if (download) {
+      // Это интерес к приложению. Файла для установки у концепта пока нет.
+      window.ym(counter, 'reachGoal', 'download_click', { placement: download.dataset.download });
+      return;
+    }
     if (event.target.closest('.activity:not([data-mirror]) .activity-front button[aria-expanded="true"]')) {
       window.ym(counter, 'reachGoal', 'open_idea');
     }

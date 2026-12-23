@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <title>ОПЛЯ — Поможем выдохнуть после работы</title>
-  <script defer src="metrika.js"></script>
+  <script defer src="metrika.js?v=download"></script>
   <link rel="stylesheet" href="base.css">
-  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="landing.css?v=download">
   <link rel="stylesheet" href="benefits.css">
   <link rel="stylesheet" href="review.css">
   <link rel="stylesheet" href="hover.css">
   <link rel="stylesheet" href="motion.css">
-  <script defer src="landing.js"></script>
+  <script defer src="landing.js?v=download"></script>
   <script defer src="motion.js"></script>
   <script defer src="benefits.js"></script>
 </head>
@@ -21,9 +21,18 @@
   <dialog class="welcome" aria-labelledby="welcome-heading" aria-describedby="welcome-info">
     <img src="assets/web/imgD01.webp" alt="">
     <h2 id="welcome-heading">Учебный проект</h2>
-    <p id="welcome-info">ОПЛЯ — проект Школы дизайна НИУ&nbsp;ВШЭ.<span>Отзывы и&nbsp;их авторы вымышлены. Портреты созданы с&nbsp;помощью ИИ.</span></p>
+    <p id="welcome-info">ОПЛЯ — концепт приложения для отдыха, проект Школы дизайна НИУ&nbsp;ВШЭ.<span>Отзывы и&nbsp;их авторы вымышлены. Портреты созданы с&nbsp;помощью ИИ.</span></p>
     <form method="dialog">
       <button class="pill" autofocus>Понятно</button>
+    </form>
+  </dialog>
+  <dialog class="welcome concept" id="download" aria-labelledby="download-heading" aria-describedby="download-info">
+    <img src="assets/web/imgD01.webp" alt="">
+    <h2 id="download-heading">ОПЛЯ пока концепт</h2>
+    <p id="download-info">Скачать приложение пока нельзя. Зато уже можно выбрать занятие на&nbsp;вечер и&nbsp;попробовать его прямо здесь.</p>
+    <a class="pill" href="#leisure" autofocus>Выбрать занятие</a>
+    <form method="dialog">
+      <button type="submit">Закрыть</button>
     </form>
   </dialog>
   <main tabindex="-1">
@@ -42,7 +51,7 @@
             <img class="menu-stars" src="assets/img10.png" alt="">
           </div>
         </nav>
-        <a class="pill launch" href="404.html"><span data-t="7">Запустить приложение</span></a>
+        <button type="button" class="pill launch" aria-haspopup="dialog" aria-controls="download" data-download="header"><span data-t="7">Скачать приложение</span></button>
       </header>
       <div class="hero">
         <div class="ideas">
@@ -65,7 +74,7 @@
           </div>
         </div>
         <div class="actions">
-          <a class="pill start" href="404.html"><span data-t="9">Запустить</span></a>
+          <button type="button" class="pill start" aria-haspopup="dialog" aria-controls="download" data-download="hero"><span data-t="9">Скачать приложение</span></button>
           <a class="pill more" href="#about"><span data-t="10">Узнать подробнее</span></a>
         </div>
       </div>
@@ -96,7 +105,7 @@
         <img class="yarn" src="assets/web/imgD191.webp" alt="">
       </div>
     </section>
-    <section class="leisure" id="leisure">
+    <section class="leisure" id="leisure" tabindex="-1" aria-labelledby="leisure-heading">
       <h2 id="leisure-heading"><span data-t="16">Варианты досуга</span></h2>
       <div class="activities card-row" role="group" aria-labelledby="leisure-heading">
         <button type="button" class="activity-edge previous" aria-label="Предыдущее занятие"></button>
@@ -446,7 +455,7 @@
     </section>
     <section class="invitation" aria-labelledby="invitation-heading">
       <h2 id="invitation-heading">Время для себя</h2>
-      <a class="pill" href="404.html">Запустить приложение</a>
+      <button type="button" class="pill" aria-haspopup="dialog" aria-controls="download" data-download="bottom">Скачать приложение</button>
       <img class="flower-left" src="assets/web/imgD01.webp" alt="">
       <img class="flower-right" src="assets/web/imgD01.webp" alt="">
       <img class="wave" src="assets/web/imgD07.webp" alt="">

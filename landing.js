@@ -29,6 +29,12 @@ if (!dismissed) {
   welcome.showModal();
 }
 
+const downloadDialog = document.getElementById('download');
+for (const trigger of document.querySelectorAll('[data-download]')) {
+  trigger.addEventListener('click', () => downloadDialog.showModal());
+}
+downloadDialog.querySelector('a').addEventListener('click', () => downloadDialog.close());
+
 // В браузерах без группировки details оставляем открытым один ответ.
 const questions = document.querySelectorAll('.dialogue details');
 for (const item of questions) {
