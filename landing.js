@@ -63,11 +63,11 @@ for (const card of document.querySelectorAll('.activity')) {
   close.addEventListener('click', () => flip(false));
 }
 
-// В ряду три оригинальные карточки. На время движения за краями появляются
-// копии соседей, чтобы при переходе через первую карточку не было разрыва.
-(() => {
-  const row = document.querySelector('.activities');
-  const cards = [...row.querySelectorAll('.activity')];
+// Для трёх и четырёх карточек одинаково работают свайп, трекпад и стрелки.
+function setupCarousel(row, selector) {
+  const cards = [...row.querySelectorAll(selector)];
+  const previous = row.querySelector('.previous');
+  const next = row.querySelector('.next');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const wrap = i => (i + cards.length) % cards.length;
   let active = 0;
@@ -87,10 +87,14 @@ for (const card of document.querySelectorAll('.activity')) {
   }
 
   function extend() {
+    // Оригиналы занимают слоты от −1 до N−2. На время жеста заполняем края.
     for (const slot of [-2, 2]) {
+      if (slot === 2 && cards.length >= 4) continue;
       const copy = cards[wrap(active + slot)].cloneNode(true);
       copy.dataset.mirror = '';
       copy.inert = true;
+      copy.classList.remove('is-hovered');
+      copy.querySelector('canvas')?.remove();
       copy.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
       copy.querySelectorAll('[aria-controls]').forEach(n => n.removeAttribute('aria-controls'));
       copy.style.setProperty('--slot', slot);
@@ -107,7 +111,7 @@ for (const card of document.querySelectorAll('.activity')) {
     row.style.removeProperty('--drag');
     row.querySelectorAll('[data-mirror]').forEach(copy => copy.remove());
     arrange();
-    if (moveFocus) cards[active].querySelector(':scope > div:not([inert]) button').focus({preventScroll:true});
+    if (moveFocus) cards[active].querySelector(':scope > div:not([inert]) button')?.focus({preventScroll:true});
   }
 
   function move(direction) {
@@ -127,11 +131,16 @@ for (const card of document.querySelectorAll('.activity')) {
   function measure() {
     const css = getComputedStyle(row);
     const enabled = !!css.getPropertyValue('--card-width');
-    const width = enabled ? cards[0].getBoundingClientRect().width + parseFloat(css.columnGap) : 0;
+    // Поворот увеличивает габариты getBoundingClientRect, но не шаг сетки.
+    const width = enabled ? parseFloat(getComputedStyle(cards[0]).width) + parseFloat(css.columnGap) : 0;
     if (step === width) return;
     gesture = null;
     step = width;
     row.classList.toggle('is-carousel', enabled);
+    if (!previous) {
+      if (enabled) row.tabIndex = 0;
+      else row.removeAttribute('tabindex');
+    }
     if (enabled) {
       row.setAttribute('aria-roledescription', 'карусель');
       row.setAttribute('aria-live', 'polite');
@@ -144,8 +153,8 @@ for (const card of document.querySelectorAll('.activity')) {
     settle();
   }
 
-  row.querySelector('.previous').addEventListener('click', () => move(-1));
-  row.querySelector('.next').addEventListener('click', () => move(1));
+  previous?.addEventListener('click', () => move(-1));
+  next?.addEventListener('click', () => move(1));
   row.addEventListener('keydown', e => {
     if (!step || e.altKey || e.ctrlKey || e.metaKey || gesture) return;
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
@@ -197,6 +206,10 @@ for (const card of document.querySelectorAll('.activity')) {
     if (suppressClick && e.detail) {
       e.preventDefault();
       e.stopPropagation();
+    } else if (!previous && step && e.target === row && e.detail) {
+      const bounds = row.getBoundingClientRect();
+      const dx = e.clientX - bounds.left - bounds.width / 2;
+      if (Math.abs(dx) > step / 2) move(Math.sign(dx));
     }
   }, true);
   // Один жест трекпада, включая инерцию, перелистывает одну карточку.
@@ -211,7 +224,10 @@ for (const card of document.querySelectorAll('.activity')) {
 
   new ResizeObserver(measure).observe(row);
   measure();
-})();
+}
+
+setupCarousel(document.querySelector('.activities'), '.activity');
+setupCarousel(document.querySelector('.fan'), '.fan-sheet');
 
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#site-navigation');
@@ -252,41 +268,6 @@ document.addEventListener('click', event => {
   if (!event.target.closest('.masthead')) setMenu(false);
 });
 window.matchMedia('(width < 45rem)').addEventListener('change', () => setMenu(false));
-
-// Для клавиатуры включаем фокус только в прокручиваемых рядах.
-const rowObserver = new ResizeObserver(entries => {
-  for (const { target: row } of entries) {
-    if (row.scrollWidth > row.clientWidth + 1 && getComputedStyle(row).overflowX === 'auto') row.tabIndex = 0;
-    else row.removeAttribute('tabindex');
-  }
-});
-for (const row of document.querySelectorAll('.fan.card-row')) rowObserver.observe(row);
-
-// В узком подвале открывается один раздел. Без JS оба списка остаются видимыми.
-const footerGroups = document.querySelector('.footer-groups');
-const footerButtons = footerGroups.querySelectorAll('button[aria-controls]');
-function expandFooter(current) {
-  for (const button of footerButtons) {
-    button.setAttribute('aria-expanded', String(button === current));
-  }
-}
-for (const button of footerButtons) {
-  button.addEventListener('click', () => {
-    expandFooter(button.getAttribute('aria-expanded') === 'true' ? null : button);
-  });
-}
-footerGroups.addEventListener('keydown', event => {
-  if (event.key !== 'Escape') return;
-  const open = footerGroups.querySelector('button[aria-expanded="true"]');
-  if (open && open.offsetWidth) {
-    expandFooter(null);
-    open.focus();
-  }
-});
-footerGroups.addEventListener('click', event => {
-  if (event.target.closest('a')) expandFooter(null);
-});
-footerGroups.classList.add('is-ready');
 
 // У стопки один настоящий фокусируемый элемент на всю площадь листа.
 (() => {

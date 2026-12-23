@@ -468,10 +468,11 @@ details[open] summary:not(:focus-visible) {outline:none}
 }
 
 /* Финал и подвал */
+footer {background:var(--ink)}
 .invitation {
   display:grid; justify-items:center; gap:clamp(24px,3.2cqw,46px);
   position:relative; padding:7.5cqw 14cqw 8cqw; text-align:center;
-  background:var(--ink); color:var(--paper)
+  color:var(--paper)
 }
 .invitation h2 {font-size:5.3472cqw; line-height:1.08; text-wrap:balance}
 .invitation .pill {padding:.85em 1.3em}
@@ -492,42 +493,28 @@ details[open] summary:not(:focus-visible) {outline:none}
 }
 
 /* Подвал */
-footer {
-  padding:24px 40px 36px;
-  color:var(--cream);
-  background:var(--ink);
-  font:400 .875rem/1.45 Inter,sans-serif;
-}
 .footer-groups {
   display:grid;
   grid-template-columns:repeat(8,minmax(0,1fr));
-  column-gap:20px;
-  margin-inline:auto;
+  gap:24px 20px;
   align-items:start;
+  padding:24px 40px 36px;
+  color:var(--cream);
+  font:400 .875rem/1.45 Inter,sans-serif;
 }
-.signature {grid-column:span 3}
+.signature,.footer-section {grid-column:span 3}
+.footer-section:last-child {grid-column:span 2}
 .signature .brand {min-height:0; font-size:1.425rem; gap:6px}
 .signature .brand img {width:30px}
-.signature p {margin-top:8px; padding-right:16px}
-.to-top {
-  grid-area:1/8;
-  display:flex;
-  align-items:center;
-  gap:6px;
-  justify-self:end;
-  margin-top:-9px;
-  font-weight:500;
-}
-footer svg {
-  flex:none; fill:none; stroke:currentColor; stroke-width:1.5;
-  stroke-linecap:round; stroke-linejoin:round;
-}
-.footer-section {grid-column:span 2; padding-right:16px}
+.signature p {margin-top:8px}
 .footer-section h3 {font:600 .875rem/26px Inter,sans-serif; letter-spacing:normal}
-.footer-section button {display:none}
 footer nav,.networks {padding:0; list-style:none; margin-top:4px}
 footer nav a,.networks a {display:flex; align-items:center; min-height:44px}
 .signature p,footer nav,.networks {color:#dae2cf}
+.networks {display:flex; gap:clamp(8px,1cqw,12px); padding-top:6px}
+.networks li {flex:0 1 40px; min-width:0}
+.networks a {border-radius:50%}
+.networks img {width:100%}
 
 @media (pointer:fine) {
   @container landing (width >= 52.125rem) {
@@ -535,49 +522,32 @@ footer nav a,.networks a {display:flex; align-items:center; min-height:44px}
   }
 }
 @container landing (width < 52.125rem) {
-  footer {padding:12px var(--gutter) 30px}
-  .footer-groups {grid-template-columns:minmax(0,1fr) max-content; gap:0}
-  .signature {grid-area:1/1/2/-1; margin-bottom:16px}
-  .signature .brand {min-height:44px; font-size:1.3125rem; max-width:64%; gap:5px}
-  .signature .brand img {width:28px}
-  .signature p {margin-top:0; padding:0}
-  .to-top {grid-area:1/2; margin-top:0}
-  .footer-section {grid-column:1/-1; padding-right:0}
-  .footer-section h3 {font-size:.9375rem; line-height:1.35; font-weight:500}
-  .footer-groups.is-ready h3 span {display:none}
-  .footer-groups.is-ready h3 button {
-    display:flex; align-items:center; justify-content:space-between;
-    width:100%; min-height:48px; gap:12px; text-align:left;
+  .footer-groups {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    padding:12px var(--gutter) 30px;
   }
-  .footer-groups.is-ready .footer-section:has([aria-expanded="false"]) > :is(nav,ul) {display:none}
-  .footer-section button[aria-expanded="true"] svg {transform:scaleY(-1)}
-  .footer-section h3 button:focus-visible {outline-offset:0}
-  footer nav,.networks {padding:0 12px 12px; margin:0}
+  .signature {grid-column:1/-1}
+  .signature .brand {font-size:1.3125rem; gap:5px}
+  .signature .brand img {width:28px}
+  .footer-section,.footer-section:last-child {grid-column:span 1}
+  .footer-section h3 {font-size:.9375rem}
+  .networks {gap:12px}
 }
 @container landing (width < 34rem) {
-  footer {padding-inline:16px}
+  .footer-groups {grid-template-columns:1fr; row-gap:20px; padding-inline:16px}
+  footer nav {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:12px}
 }
 @container landing (width < 19rem) {
-  .signature .brand {font-size:1.05rem; max-width:58%}
+  footer nav {grid-template-columns:1fr}
+  .signature .brand {font-size:1.05rem}
   .signature .brand img {width:23px}
-  .to-top {font-size:.8125rem; gap:3px}
 }
 
-.networks {display:flex; gap:12px; padding-top:6px}
-.networks li {flex:0 1 40px; min-width:0}
-.networks a {border-radius:50%}
-.networks img {width:100%}
-footer :is(a,button):focus-visible {color:var(--snow)}
+footer a:focus-visible {color:var(--snow)}
 @media (hover:hover) and (pointer:fine) {
   .networks a:hover {outline:2px solid currentColor; outline-offset:3px}
-  footer a:hover {text-decoration:underline; text-underline-offset:.2em}
-  footer :is(a,button):hover {color:var(--snow)}
+  footer a:hover {color:var(--snow); text-decoration:underline; text-underline-offset:.2em}
 }
 @media (prefers-reduced-motion:no-preference) {
-  footer :is(a,button) {transition:color .16s ease}
-  .to-top svg {transition:translate .18s ease-out}
-  .to-top:focus-visible svg {translate:0 -3px}
-}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .to-top:hover svg {translate:0 -3px}
+  footer a {transition:color .16s ease}
 }

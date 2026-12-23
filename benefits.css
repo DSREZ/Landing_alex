@@ -76,12 +76,31 @@
   .landing .fan {
     --card-width: 76cqw;
     --u: calc(var(--card-width) / 346);
-    /* С учётом наклона на 4,5° край карточки выходит на 17,71 единицы. */
-    padding-inline: calc(var(--gutter) + 17.71 * var(--u));
+    --gap: calc(24 * var(--u));
+    padding-inline: calc((100% - var(--card-width)) / 2);
     padding-block: calc(32 * var(--u)) calc(48 * var(--u));
-    gap: calc(24 * var(--u));
+    gap: var(--gap);
   }
   .fan.card-row > .fan-sheet { scroll-snap-align: center }
+  .fan.is-carousel {
+    display: grid;
+    grid-template-columns: var(--card-width);
+    justify-content: center;
+    padding-inline: 0;
+    overflow: clip;
+    scroll-snap-type: none;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+  .fan.is-carousel .fan-sheet {
+    grid-area: 1 / 1;
+    transform: translate3d(calc(var(--slot) * (100% + var(--gap)) + var(--drag, 0px)), 0, 0)
+               rotate(var(--angle));
+  }
+  .fan.is-dragging { cursor: grabbing }
+  .fan.is-settling .fan-sheet { transition: transform .28s cubic-bezier(.22,.74,.22,1) }
 }
 
 /* Оригинал остаётся на месте. Холст занимает ровно ту же область. */
