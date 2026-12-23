@@ -1,0 +1,129 @@
+.benefits {
+  container: benefits / inline-size;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+/* Четыре исходные карточки 346 × 465 в композиции 1440 × 595.
+   Все координаты пересчитаны для поворота вокруг центра. */
+.fan {
+  --u: calc(100cqw / 1440);
+  display: grid;
+  grid-template-columns: repeat(3, calc(326 * var(--u))) calc(346 * var(--u));
+  justify-content: center;
+  align-items: start;
+  height: calc(595 * var(--u));
+  list-style: none;
+  padding: 0;
+}
+.fan-sheet {
+  position: relative;
+  width: calc(346 * var(--u));
+  height: calc(465 * var(--u));
+  margin-top: calc(var(--top) * var(--u));
+  background: var(--purple);
+  color: var(--cream);
+  border-radius: calc(29.155 * var(--u));
+  outline: calc(4 * var(--u)) solid var(--paper);
+  box-shadow: 0 calc(4 * var(--u)) calc(4 * var(--u)) #0003;
+  transform: rotate(var(--angle));
+}
+.fan-sketch  { --top: 69.34; --angle: -4.5deg }
+.fan-cat     { --top: 52.25; --angle: -1.5deg }
+.fan-rest    { --top: 52.25; --angle:  1.5deg }
+.fan-drawing { --top: 69.34; --angle:  4.5deg }
+.fan-sheet h3 {
+  position: absolute;
+  left: calc(24 * var(--u));
+  top: calc(32 * var(--u));
+  font: 900 calc(22 * var(--u)) / calc(26 * var(--u)) Runs, sans-serif;
+  font-variation-settings: "slnt" 11;
+  letter-spacing: -.03em;
+  white-space: pre;
+}
+.fan-scene { position: absolute; inset: 0 }
+.fan-scene img, .fan-scene canvas {
+  position: absolute;
+  left: calc(var(--x, 24) * var(--u));
+  top: calc(var(--y, 135) * var(--u));
+  width: calc(var(--width, 298) * var(--u));
+  height: calc(var(--height, 298) * var(--u));
+  object-fit: contain;
+}
+.fan-scene img + img {
+  filter: url(#fan-ink);
+  transform: rotate(var(--tilt));
+}
+.fan-strokes { --x: 178.029; --y: 156.141; --width: 51; --height: 43; --tilt: 5deg }
+.fan-moon    { --x: 185.452; --y: 138.303; --width: 57; --height: 57; --tilt: 12deg }
+.fan-stars   { --x: 129.408; --y: 150.586; --width: 47; --height: 44; --tilt: 4deg }
+.fan-notes   { --x: 213.413; --y: 142.044; --width: 54; --height: 49; --tilt: -6deg }
+.fan-shine   { --x: 41.511; --y: 160.454; --width: 66; --height: 59; --tilt: -15deg }
+.fan-branch  { --x: 227.045; --y: 204.952; --width: 96; --height: 66; --tilt: 16deg }
+
+@container benefits (width < 1080px) {
+  .fan {
+    --u: calc(100cqw / 808);
+    height: auto;
+    grid-template-columns: repeat(2, calc(346 * var(--u)));
+    gap: calc(54 * var(--u)) calc(16 * var(--u));
+    padding-block: calc(36 * var(--u));
+  }
+  .fan-sheet { margin-top: 0 }
+}
+
+@container benefits (width < 640px) {
+  .landing .fan {
+    --card-width: 76cqw;
+    --u: calc(var(--card-width) / 346);
+    /* С учётом наклона на 4,5° край карточки выходит на 17,71 единицы. */
+    padding-inline: calc(var(--gutter) + 17.71 * var(--u));
+    padding-block: calc(32 * var(--u)) calc(48 * var(--u));
+    gap: calc(24 * var(--u));
+  }
+  .fan.card-row > .fan-sheet { scroll-snap-align: center }
+}
+
+/* Оригинал остаётся на месте. Холст занимает ровно ту же область. */
+.fan-scene {pointer-events:none}
+.fan-scene canvas + img {visibility:hidden}
+@media (hover:hover) and (pointer:fine) {
+  .fan-sheet.is-hovered {
+    z-index:1;
+    background:#7541bf;
+    box-shadow:0 calc(13 * var(--u)) calc(22 * var(--u)) #35164238;
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .fan-sheet {
+    transition:scale .26s cubic-bezier(.2,.75,.3,1), translate .26s cubic-bezier(.2,.75,.3,1),
+               background-color .22s, box-shadow .22s;
+  }
+  .fan-sheet.is-hovered {
+    scale:1.045;
+    translate:0 -1.2%;
+  }
+  @container benefits (width >= 1080px) {
+    /* Раскрываем веер влево, чтобы край не задел соседний заголовок. */
+    .fan-sheet.is-hovered:not(:last-child) {translate:-2.1% -1.2%}
+  }
+  .is-hovered .fan-strokes {animation:pen-accent 1.65s ease-in-out infinite}
+  .is-hovered .fan-moon {animation:lullaby 3.6s ease-in-out infinite}
+  .is-hovered :is(.fan-stars, .fan-shine) {animation:twinkle 2s ease-in-out infinite}
+  .is-hovered .fan-notes {animation:melody 2.9s ease-in-out infinite}
+  .is-hovered .fan-branch {animation:branch 2.8s ease-in-out infinite; transform-origin:0 70%}
+  @keyframes pen-accent {
+    20%, 56% {scale:1.15; translate:8% -6%}
+    40%, 72% {scale:.94}
+  }
+  @keyframes lullaby {50% {rotate:12deg; translate:3% 9%}}
+  @keyframes twinkle {
+    25%, 80% {scale:.86; opacity:.73}
+    48% {scale:1.16; rotate:10deg}
+  }
+  @keyframes melody {
+    40% {translate:15% -22%; rotate:10deg}
+    72% {translate:9% -5%; rotate:-5deg}
+  }
+  @keyframes branch {40% {rotate:-9deg} 75% {rotate:3deg}}
+}

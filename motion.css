@@ -1,0 +1,53 @@
+/* Сохраняем размер иллюстрации и до загрузки видео, и после неё. */
+.scene {position:relative}
+figure.scene > img {width:100%}
+.scene > video {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  opacity:0;
+  pointer-events:none;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .scene > video.is-playing {opacity:1}
+  .scene:has(> video.is-playing) > img {opacity:0}
+  /* Скорость меняется только у рисунков. Под текстом и кнопками сетка неподвижна. */
+  .cover {overflow-x:clip}
+  .threads img {translate:0 calc(10cqw * var(--depth,0))}
+  .threads .thread-1, .threads .thread-3 {translate:0 calc(4cqw * var(--depth,0))}
+  .book {translate:calc(-8cqw * var(--depth,0)) 0; rotate:calc(-6deg * var(--depth,0))}
+  .garden {translate:calc(8cqw * var(--depth,0)) 0; rotate:calc(6deg * var(--depth,0))}
+  .castle {position:relative; z-index:1; translate:calc(5cqw * var(--depth,0)) 0}
+  @container landing (41rem <= width < 63rem) {
+    .pair {margin-top:calc(.5rem + 8px)}
+  }
+  .thoughts {translate:calc(4cqw * var(--depth,0)) calc(-2.6cqw * var(--depth,0))}
+
+  /* Поворот относительно центра исходной дуги. Буквы целиком остаются на ленте. */
+  .ribbon {overflow:visible; overflow-x:clip}
+  .ribbon-art {translate:0 calc(2.4cqw * var(--depth,0))}
+  .ribbon-lettering {
+    transform-origin:70% 772%;
+    transform:rotate(calc(-1.7deg * var(--depth,0)));
+  }
+  .daisy {translate:0 calc(-5.4cqw * var(--depth,0)); rotate:calc(46deg * var(--depth,0))}
+  .yarn {translate:calc(-1.4cqw * var(--depth,0)) calc(3.2cqw * var(--depth,0)); rotate:calc(-18deg * var(--depth,0))}
+  .thesis,.invitation {overflow-x:clip}
+  .journey svg.thread {height:auto}
+  .thread path {stroke-dasharray:1; stroke-dashoffset:calc(1 - var(--drawn,1))}
+  .journey .pick-phone,.journey .sketch {translate:0 calc(2.6cqw * var(--depth,0))}
+  .journey .pick-cards {translate:0 calc(-3.2cqw * var(--depth,0))}
+  .journey :is(.cards,.stars,.music) {translate:0 calc(-2.2cqw * var(--depth,0)); rotate:calc(20deg * var(--depth,0))}
+  .flower-left {translate:0 calc(-4cqw * var(--depth,0)); rotate:calc(56deg * var(--depth,0))}
+  .flower-right {translate:0 calc(4cqw * var(--depth,0)); rotate:calc(-40deg * var(--depth,0))}
+  .wave {translate:calc(-4cqw * var(--depth,0)) 0}
+
+  @container landing (width < 45rem) {
+    .book,.garden,.castle,.wave {translate:none; rotate:none}
+    .thoughts {translate:calc(3cqw * var(--depth,0)) 0}
+    .daisy,.yarn,.flower-right,.flower-left {translate:none}
+    .journey .pick-phone,.journey .sketch {translate:0 calc(1.3cqw * var(--depth,0))}
+  }
+}

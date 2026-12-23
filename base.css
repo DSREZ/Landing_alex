@@ -1,0 +1,60 @@
+@font-face {
+  font-family: Runs;
+  src: url("fonts/runs.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("fonts/inter.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url("fonts/manrope.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --ink: #275545;
+  --paper: #edd9c2;
+  --violet: #8326f7;
+  --purple: #8651c9;
+  --cream: #f8f2d8;
+  --snow: #fffcf1;
+  --ice: #eaf3fc;
+  font-size: 100%;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0 }
+body { font-family: Inter, sans-serif }
+img { display:block; height:auto }
+button, a { color:inherit; font:inherit; letter-spacing:inherit }
+button { padding:0; border:0; background:none }
+a { text-decoration:none }
+a[href], button:enabled { cursor:pointer }
+button:disabled { opacity:1; cursor:default; -webkit-text-fill-color:currentColor }
+:focus-visible { outline:3px solid currentColor; outline-offset:4px }
+@font-face {
+  font-family: 'DM Sans';
+  src: url("fonts/dm-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url("fonts/dm-sans-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Outfit;
+  src: url("fonts/outfit-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}

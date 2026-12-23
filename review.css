@@ -1,0 +1,156 @@
+.reviews {
+  container: testimonial / inline-size;
+  padding-block: max(74px,10cqw);
+  overflow: clip;
+  background: var(--ink);
+  color: var(--ink);
+}
+.review-stack {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  inline-size: 73.3125%;
+  margin-inline: auto;
+  font-size: max(1.5rem,3.48665cqi);
+  --paper-radius: clamp(12px, 1.3353cqi, 19.228px);
+}
+.review-papers {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+  user-select: none;
+}
+.review-front, .review-sheet {
+  background: var(--paper);
+  border-radius: var(--paper-radius);
+  outline: 1.271px solid var(--ink);
+  outline-offset: -1.271px;
+}
+.review-sheet {
+  position: absolute;
+  inset-inline: 0;
+  --max-angle: atan2(12cqw, 100cqh);
+}
+.review-sheet:nth-child(1) {
+  inset-block: 10% 10.71%;
+  rotate: min(8.35deg, var(--max-angle));
+}
+.review-sheet:nth-child(2), .review-sheet:nth-child(3) {
+  border-radius: clamp(20px, 3.9cqw, 41.082px);
+  outline-width: 2.716px;
+  outline-offset: -2.716px;
+}
+.review-sheet:nth-child(2) {
+  inset-block: 4.45% 5.16%;
+  rotate: calc(-1 * min(8.6deg, var(--max-angle)));
+}
+.review-sheet:nth-child(3) {
+  inset-block: 0 0.68%;
+  rotate: calc(-1 * min(5.5deg, var(--max-angle) * .64));
+}
+.review-back {
+  inset-block: clamp(-42.04px, -4cqw, -22px) clamp(-36.66px, -3.48cqw, -18px);
+  rotate: min(6.8deg, var(--max-angle) * .79);
+}
+.review-front {
+  position: relative;
+  padding: 4.87cqi 3.3568cqi;
+  display: grid;
+  grid-template-columns:minmax(0,1fr);
+  align-content: space-between;
+  min-height: 40.465cqi;
+  gap: 3.6cqi;
+}
+.review .review-title {
+  font: 800 1em/1.17 Runs, sans-serif;
+  letter-spacing: -.046em;
+  text-wrap: balance;
+}
+.review-body {
+  display: grid;
+  grid-template-columns: max(22%, 7rem) minmax(0,1fr);
+  column-gap: 3.95%;
+  align-items: center;
+  overflow-wrap: anywhere;
+  font-family: Manrope, sans-serif;
+}
+.review-author {
+  display: flex;
+  flex-direction: column;
+  align-items:center;
+  gap: max(8px,.9722cqi);
+}
+.review-author img {width:73%; border-radius:50%; aspect-ratio:1; object-fit:cover}
+.review-author figcaption {
+  display: grid;
+  gap: max(3px,.3cqi);
+  font: 800 max(.875rem,1.528cqi)/1.275 Manrope, sans-serif;
+  max-width:100%; text-align:center; text-wrap:balance;
+}
+.review-author strong {font-weight:inherit; letter-spacing:-.03em}
+.review-author span {font-weight:500; font-size:max(.8125rem,.86em)}
+.review-body > p {
+  font-size: max(1rem,2.08333cqi);
+  line-height: 1.3;
+  letter-spacing: -.03333em;
+  text-wrap: pretty;
+}
+@container testimonial (width < 45rem) {
+  .review-stack {
+    inline-size: min(85%,31rem);
+    font-size:clamp(1.25rem,6.27cqi,2rem);
+  }
+  .review-front {padding:clamp(20px,6cqi,32px) 6%; gap:1.375rem}
+  .review-body {grid-template-columns:minmax(0,1fr); row-gap:1.125rem}
+  .review-author {
+    display: grid;
+    grid-template-columns:min(19cqi,88px) minmax(0,1fr);
+    gap:min(4cqi,22px);
+  }
+  .review-author img {width:100%}
+  .review-author figcaption {font-size:1rem; text-align:left}
+  .review-body > p {font-size:clamp(1rem,4.35cqi,1.25rem); line-height:1.4; letter-spacing:-.02em}
+}
+@container testimonial (width < 18rem) {
+  .review-stack {font-size:1.2rem}
+  .review-author {grid-template-columns:minmax(0,1fr)}
+}
+
+/* Одинаковый размер стопки у всех десяти текстов. Без JS виден обычный список. */
+.reviews.is-deck .review-papers {display:block}
+.reviews.is-deck .review {
+  display:grid;
+  grid-area:1/1;
+  grid-template-columns:minmax(0,1fr);
+  visibility:hidden;
+  pointer-events:none;
+}
+.reviews.is-deck .review.is-top {visibility:visible; z-index:3}
+.reviews.is-deck .review.is-next {visibility:visible; z-index:2}
+.review-next:not([hidden]) {
+  position:absolute;
+  inset:0;
+  z-index:4;
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:var(--paper-radius);
+  touch-action:pan-y pinch-zoom;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.review-next:focus-visible {outline:3px solid var(--violet); outline-offset:-6px}
+.review-status {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}

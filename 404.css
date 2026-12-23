@@ -1,0 +1,155 @@
+.error-page {
+  isolation: isolate;
+  min-block-size: 100svh;
+  margin-inline: auto;
+  padding-block: clamp(22px, 4vw, 40px) clamp(40px, max(9.7223vw, 8svh), 140px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.error-page a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-inline-size: calc(100% - 32px);
+  min-block-size: 44px;
+  text-decoration: none;
+}
+.error-page a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 5px;
+}
+.error-logo {
+  gap: .2353em;
+  margin-inline-start: clamp(0px, 2.5vw - 18px, 18px);
+  padding-block: 5px;
+  font: 700 clamp(1.375rem, 1.075rem + 1.18vw, 2.125rem)/1.2353 Runs, sans-serif;
+  color: inherit;
+}
+.error-logo img {
+  inline-size: 1.353em;
+}
+
+/* Обе цифры и рисунки образуют единую композицию. За единицу взят кегль четвёрки. */
+.error-scene {
+  position: relative;
+  inline-size: 100%;
+  margin-block: clamp(32px, 12svh - 4.65vw, 72px) clamp(6px, 8svh - 4.15vw, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(15em / 354);
+  font: 700 min(354px, 20vw + 68px, 30.5vw)/.960452 Runs, sans-serif;
+}
+.error-zero {
+  position: relative;
+  inline-size: calc(304em / 354);
+  padding-block-end: calc(28em / 354);
+}
+.error-cat {
+  display: block;
+  inline-size: 100%;
+}
+.error-moon, .error-stars {
+  position: absolute;
+  object-fit: cover;
+}
+.error-moon {
+  inline-size: calc(80em / 354);
+  block-size: calc(73em / 354);
+  left: calc(237em / 354);
+  top: calc(-23.5em / 354);
+  rotate: 15deg;
+}
+.error-stars {
+  inline-size: calc(85em / 354);
+  block-size: calc(57em / 354);
+  left: calc(-19.5em / 354);
+  top: calc(4.5em / 354);
+  rotate: -13deg;
+}
+
+/* Края контуров уходят за границу рисунка, как на обложке. */
+.error-loops {
+  --offset: min(0px, 50% - 1.924em);
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  top: calc(-151em / 354);
+  block-size: calc(768em / 354);
+  overflow: clip;
+  pointer-events: none;
+}
+.error-loops img {
+  position: absolute;
+  max-inline-size: none;
+  block-size: auto;
+}
+.error-loops img:nth-child(1) {
+  inline-size: calc(382.966em / 354);
+  left: calc(var(--offset) - 236.5em / 354);
+  top: calc(110.5em / 354);
+}
+.error-loops img:nth-child(2) {
+  inline-size: calc(423.748em / 354);
+  left: calc(var(--offset) - 230.5em / 354);
+  top: calc(295.5em / 354);
+}
+.error-loops img:nth-child(n+3) {
+  inline-size: calc(598.629em / 354);
+  transform: scaleX(-1);
+}
+.error-loops img:nth-child(3) {
+  right: calc(var(--offset) - 407.129em / 354);
+  top: calc(.5em / 354);
+}
+.error-loops img:nth-child(4) {
+  right: calc(var(--offset) - 473.129em / 354);
+  top: calc(86.5em / 354);
+}
+
+.error-page h1, .error-page p {
+  max-inline-size: min(100% - 32px, max(70%, 18rem));
+}
+.error-page h1 {
+  font: 700 clamp(1.25rem, min(1.2875rem + 2.32vw, .875rem + 3.75vw), 3.375rem)/1.14815 Runs, sans-serif;
+  overflow-wrap: anywhere;
+}
+.error-page p {
+  margin-block-start: 14px;
+  font: 400 clamp(1rem, .875rem + .625vw, 1.4375rem)/1.3913 Inter, sans-serif;
+}
+.error-page p span {
+  display: inline-block;
+  max-inline-size: 100%;
+}
+.error-home {
+  margin-block-start: clamp(24px, 3.5vw, 35px);
+  padding: .86364em min(8vw, 1.72728em);
+  border-radius: 73px;
+  font: 800 clamp(1.125rem, 1rem + .417vw, 1.375rem)/1.13636 Manrope, sans-serif;
+  color: var(--ice);
+  background-color: var(--ink);
+}
+
+@media (max-height: 32rem) {
+  .error-page { padding-block: 12px; }
+  .error-logo { font-size: 1.375rem; }
+  .error-scene {
+    font-size: min(30.5vw, 20vw + 68px, max(106px, 72svh - 125px));
+    margin-block: 16px 4px;
+  }
+  .error-page h1, .error-page p {
+    max-inline-size: min(100% - 32px, max(73%, 18rem));
+  }
+  .error-page h1 { font-size: min(1.875rem, .875rem + 3.75vw); }
+  .error-page p { margin-block-start: 8px; font-size: 1rem; }
+  .error-home { margin-block-start: 16px; font-size: 1.125rem; }
+}
+

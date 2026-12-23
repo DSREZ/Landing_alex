@@ -1,0 +1,91 @@
+/* У вопроса две черты. При открытии вертикальная складывается в горизонтальную. */
+.dialogue .sign {
+  position:relative;
+  height:1em;
+  border-radius:50%;
+}
+.dialogue .sign::before,
+.dialogue .sign::after {
+  content:"";
+  position:absolute;
+  inset:50% auto auto 50%;
+  width:.5em;
+  border-top:max(2px,.08em) solid;
+  transform:translate(-50%,-50%);
+}
+.dialogue details:not([open]) .sign::after {
+  transform:translate(-50%,-50%) rotate(90deg);
+}
+.dialogue summary:focus-visible .sign {
+  background:var(--ink);
+  color:var(--snow);
+}
+.dialogue details[open] summary:focus-visible .sign {
+  background:var(--snow);
+  color:var(--purple);
+}
+
+.navigation a,
+.error-logo {
+  text-underline-offset:.2em;
+  text-decoration-thickness:.1em;
+}
+.navigation a:is(:focus-visible,:active),
+.error-logo:is(:focus-visible,:active) {
+  text-decoration-line:underline;
+}
+.landing .pill:active,
+.error-home:active {filter:brightness(.88)}
+
+@media (hover:hover) and (pointer:fine) {
+  :root {--violet-hover:#6b1acd}
+  .navigation a:hover,
+  .error-page .error-logo:hover {
+    color:var(--violet-hover);
+    text-decoration-line:underline;
+  }
+  .launch:hover,
+  .start:hover,
+  .invitation .pill:hover {
+    background:var(--violet-hover);
+    color:var(--snow);
+  }
+  .more:hover {
+    background:var(--violet);
+    border-color:var(--violet);
+    color:var(--ice);
+  }
+  .welcome button:hover,
+  .error-home:hover {background:var(--violet)}
+  .menu-toggle:hover {color:var(--violet)}
+  .menu-toggle[aria-expanded="true"]:hover,
+  .menu-toggle[aria-expanded="true"] + .navigation a:hover {color:var(--paper)}
+  .activity:hover button {background:var(--snow)}
+  .activity button:hover {
+    background:var(--violet);
+    color:var(--cream);
+  }
+
+  .dialogue details:not([open]) summary:hover {background:var(--snow)}
+  .dialogue details[open] summary:hover {background:var(--violet-hover)}
+  .dialogue summary:hover .sign {
+    background:var(--ink);
+    color:var(--snow);
+  }
+  .dialogue details[open] summary:hover .sign {
+    background:var(--snow);
+    color:var(--violet-hover);
+  }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .pill, .menu-toggle, .activity button, .navigation a,
+  .dialogue summary, .dialogue .sign, .error-page a {
+    transition:background-color .16s ease, color .16s ease;
+  }
+  .dialogue .sign::after {transition:transform .2s ease-out}
+  .dialogue details[open] .reply {animation:reply-in .2s ease-out}
+  @keyframes reply-in {
+    from {opacity:0; transform:translateY(-.35rem)}
+  }
+}
