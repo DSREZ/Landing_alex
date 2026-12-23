@@ -526,12 +526,12 @@ footer svg {
 .footer-section h3 {font:600 .875rem/26px Inter,sans-serif; letter-spacing:normal}
 .footer-section button {display:none}
 footer nav,.networks {padding:0; list-style:none; margin-top:4px}
-footer nav a,.networks li {display:flex; align-items:center; min-height:44px}
+footer nav a,.networks a {display:flex; align-items:center; min-height:44px}
 .signature p,footer nav,.networks {color:#dae2cf}
 
 @media (pointer:fine) {
   @container landing (width >= 52.125rem) {
-    .footer-section nav a,.networks li {min-height:32px}
+    .footer-section nav a,.networks a {min-height:32px}
   }
 }
 @container landing (width < 52.125rem) {
@@ -564,10 +564,12 @@ footer nav a,.networks li {display:flex; align-items:center; min-height:44px}
 }
 
 .networks {display:flex; gap:12px; padding-top:6px}
-.networks li {flex:0 1 40px}
+.networks li {flex:0 1 40px; min-width:0}
+.networks a {border-radius:50%}
 .networks img {width:100%}
 footer :is(a,button):focus-visible {color:var(--snow)}
 @media (hover:hover) and (pointer:fine) {
+  .networks a:hover {outline:2px solid currentColor; outline-offset:3px}
   footer a:hover {text-decoration:underline; text-underline-offset:.2em}
   footer :is(a,button):hover {color:var(--snow)}
 }
